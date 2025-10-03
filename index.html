@@ -26,8 +26,6 @@
         };
 
         function ChatMessage({ message, sender }) {
-
-
             return (
                 <div>
                     {sender === 'robot' && <img src="./assets/robot.png" width="50"/>}
@@ -37,14 +35,54 @@
             )
         }
 
+        function ChatMessages(){
+            const chatMessages = [
+                {message: 'Hello!',
+                sender: 'user',
+                id: '001'},
+                {message: 'Hello! How can I help you?',
+                sender: 'robot',
+                id: '002'},
+                {message: 'What is the date today?',
+                sender: 'user',
+                id: '003'},
+                {message: 'Today is October 2nd',
+                sender: 'robot',
+                id: '004'}
+            ];
+            
+            function sendMessage(){
+                chatMessages.push(
+                    {message: 'New message',
+                    sender: 'user',
+                    id: crypto.randomUUID()}
+                )  
+            }
+
+            return (
+                <>
+                    <button onclick={sendMessage}>Send Message</button>
+                    {chatMessages.map(chatMessage => {
+                        return (
+                            <ChatMessage 
+                                message={chatMessage.message} 
+                                sender={chatMessage.sender}
+                                key={chatMessage.id}
+                            />
+
+                        );
+                    })}
+                </>
+            )
+            
+        };
+
+
         function App(){
             return(
                 <>
                     <ChatInput/>
-                    <ChatMessage message="Hello!" sender="user"/>
-                    <ChatMessage message="Hello, how can I help you?" sender="robot"/>
-                    <ChatMessage message="What is the date today?" sender="user"/>
-                    <ChatMessage message="Today is September 25th" sender="robot"/>
+                    <ChatMessages/>
                 </>
             );
         };
